@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball Super Fuser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@1.0.0"
+        }
+      }
+    </script>
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <h1 class="app-title">Dragon Ball Super Fuser</h1>
+        </header>
+
+        <main id="main-content">
+            <section id="upload-section" aria-labelledby="upload-heading">
+                <h2 id="upload-heading" class="sr-only">Upload Images</h2>
+                <div class="upload-area-wrapper">
+                    <div class="upload-area" id="upload-area-1">
+                        <img id="preview-1" class="image-preview" src="" alt="Preview for Person 1" aria-hidden="true">
+                        <label for="file-input-1" class="upload-label">
+                            <span>Choose Person 1</span>
+                        </label>
+                        <input type="file" id="file-input-1" accept="image/*" class="file-input">
+                        <button id="clear-btn-1" class="clear-button hidden" aria-label="Clear Person 1 image">&times;</button>
+                    </div>
+                    <div class="upload-area" id="upload-area-2">
+                        <img id="preview-2" class="image-preview" src="" alt="Preview for Person 2" aria-hidden="true">
+                        <label for="file-input-2" class="upload-label">
+                            <span>Choose Person 2</span>
+                        </label>
+                        <input type="file" id="file-input-2" accept="image/*" class="file-input">
+                        <button id="clear-btn-2" class="clear-button hidden" aria-label="Clear Person 2 image">&times;</button>
+                    </div>
+                </div>
+                <button id="fuse-button" disabled>Fuse!</button>
+            </section>
+
+            <section id="loading-section" class="hidden" aria-live="polite">
+                <img src="https://static.wikia.nocookie.net/dragonball-world/images/7/77/Fusion.gif" alt="Goku and Vegeta doing the fusion dance" class="fusion-gif">
+                <p class="loading-text">FU-SION... HAAAA!</p>
+            </section>
+
+            <section id="result-section" class="hidden">
+                <h2 class="result-title">Fusion Complete!</h2>
+                <div class="result-image-container">
+                    <img id="result-image" src="" alt="The fused result of the two uploaded images">
+                </div>
+                <div class="result-actions">
+                    <button id="retry-button">Retry Fusion</button>
+                    <button id="reset-button">Fuse Again</button>
+                </div>
+            </section>
+        </main>
+
+        <div id="error-modal" class="hidden" role="alertdialog" aria-labelledby="error-heading">
+            <div class="modal-content">
+                <h3 id="error-heading">Fusion Failed</h3>
+                <p id="error-message"></p>
+                <button id="close-error-button">Try Again</button>
+            </div>
+        </div>
+
+    </div>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>
